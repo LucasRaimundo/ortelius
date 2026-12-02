@@ -483,10 +483,59 @@
           "note": "Morte, fim do evento ou dissolução. Ano astronômico: d.C. normal (117 d.C. = 117); a.C. vira negativo somando 1 (1 a.C. = 0, 70 a.C. = -69)."
         }
       },
+      "marker_tier": {
+        "meta": {
+          "interface": "select-dropdown",
+          "sort": 13,
+          "width": "half",
+          "required": true,
+          "translations": [
+            {
+              "language": "pt-BR",
+              "translation": "Destaque no globo"
+            }
+          ],
+          "hidden": false,
+          "note": "Principal: sempre visível, mesmo com o globo inteiro na tela (portas de entrada, como Roma). Secundário: aparece ao aproximar da região; é o padrão. Especial: sempre visível, com marca própria, para destaques curados. Só vale para entidades com localização.",
+          "options": {
+            "choices": [
+              {
+                "text": "Principal",
+                "value": "principal"
+              },
+              {
+                "text": "Secundário",
+                "value": "secundario"
+              },
+              {
+                "text": "Especial",
+                "value": "especial"
+              }
+            ]
+          },
+          "display": "labels",
+          "display_options": {
+            "choices": [
+              {
+                "text": "Principal",
+                "value": "principal"
+              },
+              {
+                "text": "Secundário",
+                "value": "secundario"
+              },
+              {
+                "text": "Especial",
+                "value": "especial"
+              }
+            ]
+          }
+        }
+      },
       "wikidata_id": {
         "meta": {
           "interface": "input",
-          "sort": 13,
+          "sort": 14,
           "width": "half",
           "required": false,
           "translations": [
@@ -512,7 +561,7 @@
       "sections": {
         "meta": {
           "interface": "list-o2m",
-          "sort": 14,
+          "sort": 15,
           "width": "full",
           "required": false,
           "translations": [
@@ -534,7 +583,7 @@
       "relations": {
         "meta": {
           "interface": "list-o2m",
-          "sort": 15,
+          "sort": 16,
           "width": "full",
           "required": false,
           "translations": [
@@ -558,7 +607,7 @@
       "aliases": {
         "meta": {
           "interface": "list-o2m",
-          "sort": 16,
+          "sort": 17,
           "width": "full",
           "required": false,
           "translations": [
@@ -581,7 +630,7 @@
       "citations": {
         "meta": {
           "interface": "list-m2m",
-          "sort": 17,
+          "sort": 18,
           "width": "full",
           "required": false,
           "translations": [
@@ -610,7 +659,7 @@
             "alias",
             "no-data"
           ],
-          "sort": 18,
+          "sort": 19,
           "width": "full",
           "required": false,
           "hidden": false,
@@ -625,7 +674,7 @@
       "draft_runs": {
         "meta": {
           "interface": "list-o2m",
-          "sort": 19,
+          "sort": 20,
           "width": "full",
           "required": false,
           "readonly": true,

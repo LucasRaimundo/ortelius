@@ -19,6 +19,14 @@ class PublicationStatus(StrEnum):
     ARCHIVED = "archived"
 
 
+class MarkerTier(StrEnum):
+    """Destaque da entidade no globo, decidido pelo revisor."""
+
+    PRINCIPAL = "principal"  # sempre visível
+    SECUNDARIO = "secundario"  # aparece ao aproximar; padrão
+    ESPECIAL = "especial"  # sempre visível, com marca própria
+
+
 class SourceType(StrEnum):
     BOOK = "book"
     ARTICLE = "article"
