@@ -23,7 +23,15 @@ from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy.sql.elements import conv
 
-from app.domain.entities import DraftRunKind, EntityType, ImageLicense, PublicationStatus, SourceType, TextLicense
+from app.domain.entities import (
+    DraftRunKind,
+    EntityType,
+    ImageLicense,
+    MarkerTier,
+    PublicationStatus,
+    SourceType,
+    TextLicense,
+)
 
 NAMING_CONVENTION = {
     "pk": "pk_%(table_name)s",
@@ -90,6 +98,7 @@ class EntityRow(_Timestamps, Base):
         CheckConstraint(f"slug ~ '{SLUG_PATTERN}'", name="slug_format"),
         CheckConstraint(_in_list("entity_type", EntityType), name="entity_type"),
         CheckConstraint(_in_list("status", PublicationStatus), name="status"),
+        CheckConstraint(_in_list("marker_tier", MarkerTier), name="marker_tier"),
         CheckConstraint("ST_IsValid(location)", name="location_valid"),
         CheckConstraint("wikidata_id ~ '^Q[1-9][0-9]*$'", name="wikidata_id_format"),
         CheckConstraint("latitude BETWEEN -90 AND 90", name="latitude_range"),
@@ -117,6 +126,8 @@ class EntityRow(_Timestamps, Base):
     # Ano astronômico (1 a.C. = 0), como em relações e nomes alternativos (app/domain/chronology.py).
     start_year: Mapped[int | None] = mapped_column(Integer)
     end_year: Mapped[int | None] = mapped_column(Integer)
+    # Destaque no globo, decidido pelo revisor (MarkerTier).
+    marker_tier: Mapped[str] = mapped_column(String(16), server_default=MarkerTier.SECUNDARIO.value)
 
 
 class EntityAliasRow(_Timestamps, Base):
